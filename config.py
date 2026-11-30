@@ -3,26 +3,28 @@ Centralized Configuration
 =========================
 All connection strings, credentials, and hyperparameters in one place.
 Edit this file to match your environment — no other file needs changing.
+
+Secrets (GNS3 / InfluxDB tokens and server URLs) are read from environment
+variables so nothing sensitive is committed. Copy .env.example to .env and
+set your own values.
 """
+
+import os
 
 # ─────────────────────────────────────────────
 # GNS3 Server
 # ─────────────────────────────────────────────
-GNS3_BASE_URL   = "http://10.202.91.125:3080/v3"
-GNS3_PROJECT_ID = "1e81b342-9ba3-40a4-b48c-12fdd94787bc"
-GNS3_TOKEN      = (
-    "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9"
-    ".eyJzdWIiOiJhZG1pbiIsImV4cCI6MTc3NjAyMTI5Nn0"
-    ".As8kAqdssmTTZ3Z010Tgg6MBvntRM2NQtcKpSUFALM8"
-)
+GNS3_BASE_URL   = os.getenv("GNS3_BASE_URL", "http://127.0.0.1:3080/v3")
+GNS3_PROJECT_ID = os.getenv("GNS3_PROJECT_ID", "")
+GNS3_TOKEN      = os.getenv("GNS3_TOKEN", "")
 
 # ─────────────────────────────────────────────
 # InfluxDB (Telemetry)
 # ─────────────────────────────────────────────
-INFLUXDB_URL    = "http://10.202.91.55:8086"
-INFLUXDB_TOKEN  = "project2026token"
-INFLUXDB_ORG    = "project"
-INFLUXDB_BUCKET = "network"
+INFLUXDB_URL    = os.getenv("INFLUXDB_URL", "http://127.0.0.1:8086")
+INFLUXDB_TOKEN  = os.getenv("INFLUXDB_TOKEN", "")
+INFLUXDB_ORG    = os.getenv("INFLUXDB_ORG", "project")
+INFLUXDB_BUCKET = os.getenv("INFLUXDB_BUCKET", "network")
 
 # ─────────────────────────────────────────────
 # Telemetry Mode
